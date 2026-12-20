@@ -1,0 +1,17 @@
+name = "oshiware-payments"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Aktifkan setelah domain ada di Cloudflare:
+# routes = [{ pattern = "oshiware.industries/api/*", zone_name = "oshiware.industries" }]
+
+[vars]
+SUPABASE_URL = "https://ankmessylklcqsusbyke.supabase.co"   
+SUPABASE_ANON_KEY = "sb_publishable_7MQ7b-ulbovPdKkXlwFAeQ_dXl2oaxq"  # kunci publik
+ALLOWED_ORIGIN = "https://oshiware.industries"
+MIDTRANS_PRODUCTION = "false"                  # ubah ke "true" saat live
+
+# Rahasia, JANGAN ditulis di file ini. Set lewat terminal:
+#   npx wrangler secret put SUPABASE_SERVICE_KEY
+#   npx wrangler secret put MIDTRANS_SERVER_KEY
+#   npx wrangler secret put MIDTRANS_SIGNATURE_KEY
