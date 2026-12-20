@@ -6,9 +6,9 @@
 <title>oshiware.industries – Toko Hobi Figure & Merchandise</title>
 <meta name="claude:search" content="Prototipe toko online oshiware.industries di Surabaya, hobi anime: figure, Nendoroid, model kit. Ada pencarian, kategori, tab Ready Stock dan Pre-Order, wishlist, keranjang, poin loyalitas, dan daftar toko fisik. Tampilan mirip toko hobi Jepang populer di Indonesia.">
 <style>
-:root{--bg:#fff;--surface:#f6f5f3;--text:#1d1b19;--muted:#6b6660;--line:#e6e2dc;--accent:#fc4c02;--accent-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151413;--surface:#201e1c;--text:#f2efea;--muted:#a09a92;--line:#33302d}}
-:root[data-theme="dark"]{--bg:#151413;--surface:#201e1c;--text:#f2efea;--muted:#a09a92;--line:#33302d}
+:root{--bg:#fff;--surface:#f6f5f3;--text:#1d1b19;--muted:#6b6660;--line:#e6e2dc;--accent:#933631;--accent-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151413;--surface:#201e1c;--text:#f2efea;--muted:#a09a92;--line:#33302d;--accent:#c4524a}}
+:root[data-theme="dark"]{--bg:#151413;--surface:#201e1c;--text:#f2efea;--muted:#a09a92;--line:#33302d;--accent:#c4524a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Nunito Sans","Segoe UI",system-ui,sans-serif;padding-bottom:70px}
@@ -27,7 +27,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);bor
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0}
 .slide{flex:0 0 88%;scroll-snap-align:start;border-radius:14px;padding:28px 22px;min-height:170px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.slide h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+.slide h2{margin:0 0 6px;font:800 26px/1.1 Impact,"Arial Narrow","Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em}
 .slide p{margin:0 0 12px;opacity:.9}
 .btn{align-self:flex-start;background:#fff;color:#1d1b19;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 h3{font-size:19px;margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
@@ -106,9 +106,9 @@ dialog input{display:block;width:100%;margin-top:4px;padding:10px;border:1px sol
 
 <main class="wrap" id="home">
  <div class="hero" aria-label="Sorotan">
-  <div class="slide" style="background:linear-gradient(135deg,#fc4c02,#c2300a)"><h2>Selamat datang</h2><p>Figure dan merchandise hobi, langsung dari Surabaya.</p><button class="btn" data-cat="Semua">Belanja sekarang</button></div>
-  <div class="slide" style="background:linear-gradient(135deg,#2f5d8a,#1b3550)"><h2>Pre-Order dibuka</h2><p>Amankan rilis terbaru sebelum kuota habis.</p><button class="btn" data-tab="pre">Lihat Pre-Order</button></div>
-  <div class="slide" style="background:linear-gradient(135deg,#6a4a8c,#3a2755)"><h2>Unique Request</h2><p>Cari item langka? Kami bantu carikan.</p><button class="btn" id="ur">Ajukan request</button></div>
+  <div class="slide" style="background:linear-gradient(135deg,#933631,#6a2420)"><h2>Selamat datang</h2><p>Figure dan merchandise hobi, langsung dari Surabaya.</p><button class="btn" data-cat="Semua">Belanja sekarang</button></div>
+  <div class="slide" style="background:linear-gradient(135deg,#3a3433,#171413)"><h2>Pre-Order dibuka</h2><p>Amankan rilis terbaru sebelum kuota habis.</p><button class="btn" data-tab="pre">Lihat Pre-Order</button></div>
+  <div class="slide" style="background:linear-gradient(135deg,#b04a43,#7a2824)"><h2>Unique Request</h2><p>Cari item langka? Kami bantu carikan.</p><button class="btn" id="ur">Ajukan request</button></div>
  </div>
 
  <h3>Produk <small id="count"></small></h3>
@@ -162,7 +162,7 @@ var CFG={SB_URL:"https://ankmessylklcqsusbyke.supabase.co",SB_KEY:"sb_publishabl
 var sb=window.supabase.createClient(CFG.SB_URL,CFG.SB_KEY);
 var COL=["#d9c2e8","#bcd4ee","#f2d3b0","#c8e0c4","#f3c4cf","#f7e3a1","#b9c7d6","#cfc3b5","#a7dcd9","#e6bfe0"];
 var ST=["pending","paid","shipped","done"],SL=["Menunggu pembayaran","Dibayar","Dikirim","Selesai"];
-var P=[],cats=["Semua"],st={cat:"Semua",tab:"ready",q:"",wl:{},cart:{}},me=null,pend="";
+var P=[],cats=["Semua"],st={cat:"Semua",tab:"ready",q:"",wl:{},cart:{}},me=null;
 var $=function(i){return document.getElementById(i)};
 function rp(n){return "Rp"+Number(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -189,22 +189,33 @@ async function setMe(s){
  me={id:u.id,email:u.email,name:d.name||"",phone:d.phone||"",addr:d.address||"",pts:d.points||0};
  var w=await sb.from("wishlist").select("product_id").eq("user_id",u.id);st.wl={};
  (w.data||[]).forEach(function(x){var i=P.findIndex(function(p){return p[5]===x.product_id});if(i>-1)st.wl[i]=1});grid()}
-sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){ready.then(function(){setMe(s)})},0)});
+sb.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY")setTimeout(recoverView,0);setTimeout(function(){ready.then(function(){setMe(s)})},0)});
 
 function show(h){$("dbody").innerHTML=h+'<button class="add" style="margin:14px 0 0;width:100%" data-close>Tutup</button>';if(!$("dlg").open)$("dlg").showModal()}
 var BTN='class="btn" style="background:var(--accent);color:#fff;margin-top:12px;width:100%"';
-var SOC=[["google","Google"],["discord","Discord"],["facebook","Facebook"]].map(function(x){return '<button class="chip" style="width:100%;padding:10px;margin-top:8px" data-oauth="'+x[0]+'">Lanjut dengan '+x[1]+'</button>'}).join("");
-async function doOAuth(p){var r=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});if(r.error)toast("Login "+p+" belum aktif atau gagal")}
-function loginView(msg){show('<h3>Masuk / Daftar</h3><p class="cat">'+(msg||"Masuk dengan akun yang sudah kamu punya, atau pakai email tanpa password.")+'</p>'+SOC+'<div class="note" style="text-align:center;margin:14px 0 0">atau pakai email</div><label>Nama (untuk akun baru)<input id="a1" autocomplete="name"></label><label>Email<input id="a2" type="email" autocomplete="email"></label><button '+BTN+' data-login>Kirim link masuk</button>')}
+var mode="in";
+var LNK='class="chip" style="border:0;padding:4px 8px;color:var(--accent)"';
+function loginView(msg,m){mode=m||mode;var up=mode==="up";
+ show('<h3>'+(up?"Daftar":"Masuk")+'</h3>'+(msg?'<p class="cat">'+msg+'</p>':'')+(up?'<label>Nama<input id="a1" autocomplete="name"></label>':'')+'<label>Email<input id="a2" type="email" autocomplete="email"></label><label>Password'+(up?' (minimal 8 karakter)':'')+'<input id="a3" type="password" autocomplete="'+(up?"new-password":"current-password")+'"></label><button '+BTN+' data-'+(up?"signup":"signin")+'>'+(up?"Buat akun":"Masuk")+'</button><div class="note" style="text-align:center">'+(up?'Sudah punya akun? <button '+LNK+' data-mode="in">Masuk</button>':'<button '+LNK+' data-mode="up">Daftar akun baru</button><button '+LNK+' data-forgot>Lupa password?</button>')+'</div>')}
 function accView(){
  if(!me)return loginView();
  show('<h3>Akun saya</h3><div class="row"><b>Friendship Points</b><span class="pill ok">'+me.pts+' poin</span></div><label>Nama<input id="a1" value="'+esc(me.name)+'"></label><label>Email<input value="'+esc(me.email)+'" disabled></label><label>No. WhatsApp<input id="a2" type="tel" inputmode="tel" value="'+esc(me.phone)+'"></label><label>Alamat pengiriman<input id="a3" value="'+esc(me.addr)+'" placeholder="Jalan, kota, kode pos"></label><button '+BTN+' data-saveacc>Simpan</button><button class="add" style="margin:10px 0 0;width:100%" data-logout>Keluar</button>')}
-async function doLogin(){
- var n=$("a1").value.trim(),m=$("a2").value.trim();if(m.indexOf("@")<1){toast("Isi email yang valid");return}
- var r=await sb.auth.signInWithOtp({email:m,options:{data:n?{name:n}:{},emailRedirectTo:location.origin+location.pathname}});
- if(r.error){toast("Gagal mengirim: "+r.error.message);return}
- pend=m;show('<h3>Cek emailmu</h3><p class="cat">Klik link di email yang dikirim ke '+esc(m)+'. Kalau emailnya berisi kode 6 digit, masukkan di sini.</p><label>Kode (opsional)<input id="a3" inputmode="numeric" autocomplete="one-time-code"></label><button '+BTN+' data-verify>Masuk dengan kode</button>')}
-async function doVerify(){var t=$("a3").value.trim();if(!t)return;var r=await sb.auth.verifyOtp({email:pend,token:t,type:"email"});if(r.error){toast("Kode salah atau kedaluwarsa");return}$("dlg").close();toast("Berhasil masuk")}
+async function signUp(){var n=$("a1").value.trim(),m=$("a2").value.trim(),p=$("a3").value;
+ if(m.indexOf("@")<1||p.length<8){toast("Isi email yang valid dan password minimal 8 karakter");return}
+ var r=await sb.auth.signUp({email:m,password:p,options:{data:n?{name:n}:{},emailRedirectTo:location.origin+location.pathname}});
+ if(r.error){toast(r.error.message);return}
+ if(r.data.session){$("dlg").close();toast("Akun dibuat");return}
+ show('<h3>Cek emailmu</h3><p class="cat">Kami kirim link konfirmasi ke '+esc(m)+'. Klik link itu, lalu masuk dengan password-mu.</p>')}
+async function signIn(){var m=$("a2").value.trim(),p=$("a3").value;if(!m||!p){toast("Isi email dan password");return}
+ var r=await sb.auth.signInWithPassword({email:m,password:p});
+ if(r.error){toast(/confirm/i.test(r.error.message)?"Konfirmasi emailmu dulu lewat link yang dikirim":"Email atau password salah");return}
+ $("dlg").close();toast("Berhasil masuk")}
+async function forgot(){var m=$("a2").value.trim();if(m.indexOf("@")<1){toast("Isi emailmu dulu");return}
+ var r=await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname});
+ toast(r.error?r.error.message:"Kalau emailnya terdaftar, link reset sudah dikirim")}
+function recoverView(){show('<h3>Password baru</h3><label>Password baru (minimal 8 karakter)<input id="a3" type="password" autocomplete="new-password"></label><button '+BTN+' data-newpw>Simpan password</button>')}
+async function newPw(){var p=$("a3").value;if(p.length<8){toast("Minimal 8 karakter");return}
+ var r=await sb.auth.updateUser({password:p});if(r.error){toast(r.error.message);return}$("dlg").close();toast("Password diganti")}
 async function saveAcc(){var n=$("a1").value.trim()||me.name,ph=$("a2").value.trim(),ad=$("a3").value.trim();
  var r=await sb.from("profiles").update({name:n,phone:ph,address:ad}).eq("id",me.id);
  if(r.error){toast("Gagal menyimpan");return}me.name=n;me.phone=ph;me.addr=ad;toast("Akun disimpan")}
@@ -276,9 +287,11 @@ document.addEventListener("click",function(e){
  if(t.dataset.inc){addC(t.dataset.inc);cartView()}
  if(t.dataset.dec){var k=t.dataset.dec;if(--st.cart[k]<1)delete st.cart[k];grid();cartView()}
  if(t.dataset.co!==undefined)checkout();
- if(t.dataset.oauth)doOAuth(t.dataset.oauth);
- if(t.dataset.login!==undefined)doLogin();
- if(t.dataset.verify!==undefined)doVerify();
+ if(t.dataset.signup!==undefined)signUp();
+ if(t.dataset.signin!==undefined)signIn();
+ if(t.dataset.forgot!==undefined)forgot();
+ if(t.dataset.newpw!==undefined)newPw();
+ if(t.dataset.mode)loginView("",t.dataset.mode);
  if(t.dataset.saveacc!==undefined)saveAcc();
  if(t.dataset.logout!==undefined){sb.auth.signOut();$("dlg").close();toast("Kamu sudah keluar")}
  if(t.dataset.pay)payOrder(t.dataset.pay);
